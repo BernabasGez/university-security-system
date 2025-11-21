@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="col-md-8 offset-md-2">
+    <h2>Set Up Multi-Factor Authentication (MFA)</h2>
+    <p>Enhance your account's security by enabling MFA. Scan the QR code below with your authenticator app (like Google Authenticator, Authy, etc.).</p>
+
+    <div class="text-center my-4">
+        <!-- The qr_code variable from the Python route is used here to display the image -->
+        <img src="data:image/png;base64,{{ qr_code }}" alt="MFA QR Code">
+    </div>
+
+    <div class="alert alert-warning">
+        <strong>Can't scan the code?</strong> You can manually enter this secret key into your authenticator app:
+        <!-- The secret variable is shown as a fallback -->
+        <p class="lead text-center bg-light p-2 mt-2"><code>{{ secret }}</code></p>
+    </div>
+
+    <p>After scanning, your app will provide you with a 6-digit code. The next time you log in, you will be prompted to enter this code after your password.</p>
+
+    <div class="text-center mt-4">
+        <a href="{{ url_for('main.dashboard') }}" class="btn btn-success">I have set up my authenticator. Finish.</a>
+    </div>
+</div>
+{% endblock %}

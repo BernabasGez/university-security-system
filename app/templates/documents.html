@@ -1,0 +1,73 @@
+{% extends "base.html" %}
+{% block content %}
+    <h2>Document Management (Discretionary Access Control)</h2>
+    <p>Here you can upload your own documents and grant other users permission to view them.</p>
+    <hr>
+
+    <div class="row">
+        <!-- My Documents -->
+        <div class="col-md-6">
+            <h3>My Documents</h3>
+            <div class="card">
+                <div class="card-body">
+                    <form method="POST" action="{{ url_for('main.upload_document') }}" class="mb-3">
+                        <div class="input-group">
+                            <input type="text" class="form-control" name="filename" placeholder="Enter new document name" required>
+                            <button class="btn btn-primary" type="submit">Upload</button>
+                        </div>
+                    </form>
+                    <ul class="list-group">
+                        {% for doc in user_docs %}
+                            <li class="list-group-item">{{ doc.filename }}</li>
+                        {% else %}
+                            <li class="list-group-item">You haven't uploaded any documents.</li>
+                        {% endfor %}
+                    </ul>
+                </div>
+            </div>
+
+            {% if user_docs %}
+            <h3 class="mt-4">Share a Document</h3>
+            <div class="card">
+                <div class="card-body">
+                    <form method="POST" action="{{ url_for('main.share_document') }}">
+                        <div class="mb-3">
+                            <label for="document_id" class="form-label">Document to Share:</label>
+                            <select name="document_id" class="form-select">
+                                {% for doc in user_docs %}
+                                <option value="{{ doc.id }}">{{ doc.filename }}</option>
+                                {% endfor %}
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <label for="user_id" class="form-label">Share with User:</label>
+                            <select name="user_id" class="form-select">
+                                {% for user in users %}
+                                <option value="{{ user.id }}">{{ user.username }}</option>
+                                {% endfor %}
+                            </select>
+                        </div>
+                        <button type="submit" class="btn btn-success">Grant View Access</button>
+                    </form>
+                </div>
+            </div>
+            {% endif %}
+        </div>
+
+        <!-- Documents Shared With Me -->
+        <div class="col-md-6">
+            <h3>Documents Shared With Me</h3>
+            <div class="card">
+                <div class="card-body">
+                     <ul class="list-group">
+                        {% for doc in shared_docs %}
+                            <li class="list-group-item">{{ doc.filename }} (Owner: {{ doc.owner.username }})</li>
+                        {% else %}
+                            <li class="list-group-item">No documents have been shared with you.</li>
+                        {% endfor %}
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+{% endblock %}

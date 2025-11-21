@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="jumbotron mb-4">
+<h1 class="display-4">Welcome, {{ current_user.username }}!</h1>
+<p class="lead">This is the centralized dashboard for the Secure University Information System.</p>
+<hr class="my-4">
+<p>Your assigned roles:
+{% for role in current_user.roles %}
+<span class="badge rounded-pill bg-primary">{{ role.name }}</span>
+{% endfor %}
+</p>
+<p>Your security clearance (MAC): <span class="badge rounded-pill bg-info">{{ current_user.clearance.name }}</span></p>
+</div>
+{% if not current_user.otp_secret %}
+    <div class="alert alert-dismissible alert-warning">
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        <h4 class="alert-heading">Security Warning!</h4>
+        <p class="mb-0">Multi-Factor Authentication (MFA) is not enabled.
+            <a href="{{ url_for('auth.setup_mfa') }}" class="alert-link">Enable it now for enhanced account security</a>.</p>
+    </div>
+{% endif %}
+
+<h3 class="mt-5">Access Control Demonstrations</h3>
+<div class="row">
+    <div class="col-md-4 mb-3">
+        <div class="card border-danger h-100">
+            <div class="card-body">
+                <h5 class="card-title"><i class="fas fa-lock"></i> MAC (Mandatory)</h5>
+                <p class="card-text">Access confidential salary data. Requires 'CONFIDENTIAL' clearance.</p>
+                <a href="{{ url_for('main.view_salaries') }}" class="btn btn-danger">Try Accessing HR Salaries</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4 mb-3">
+        <div class="card border-info h-100">
+            <div class="card-body">
+                <h5 class="card-title"><i class="fas fa-user-friends"></i> RBAC/RuBAC (Role/Rule)</h5>
+                <p class="card-text">Edit grades. Requires 'Instructor' role and must be within the grading period.</p>
+                <a href="{{ url_for('main.edit_grades') }}" class="btn btn-info">Try Editing Grades</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4 mb-3">
+        <div class="card border-success h-100">
+             <div class="card-body">
+                <h5 class="card-title"><i class="fas fa-puzzle-piece"></i> ABAC (Attribute)</h5>
+                <p class="card-text">View financial report. Requires role, department, and time attributes.</p>
+                <a href="{{ url_for('main.view_finance_report') }}" class="btn btn-success">Try Accessing Finance Report</a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

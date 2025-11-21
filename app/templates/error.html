@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block content %}
+    <div class="container text-center mt-5">
+        <div class="jumbotron">
+            <h1 class="display-3 text-danger"><i class="fas fa-exclamation-triangle"></i> Access Denied</h1>
+            <p class="lead">You do not have the necessary permissions to view this page.</p>
+            <hr>
+            {% if message %}
+                <div class="alert alert-dismissible alert-warning">
+                    <h4 class="alert-heading">Reason:</h4>
+                    <p class="mb-0">{{ message }}</p>
+                </div>
+            {% endif %}
+            <a href="{{ url_for('main.dashboard') }}" class="btn btn-primary mt-3"><i class="fas fa-arrow-left"></i> Return to Dashboard</a>
+        </div>
+    </div>
+{% endblock %}

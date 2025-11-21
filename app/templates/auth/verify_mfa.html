@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="col-md-6 offset-md-3">
+    <h2>Two-Factor Authentication</h2>
+    <p>Please enter the 6-digit code from your authenticator app to complete your login.</p>
+    <form method="POST" action="">
+        <div class="mb-3">
+            <label for="token" class="form-label">Authentication Token</label>
+            <input type="text" class="form-control" id="token" name="token" required autofocus autocomplete="off" pattern="\d{6}" title="Enter a 6-digit code">
+        </div>
+        <button type="submit" class="btn btn-primary">Verify</button>
+    </form>
+</div>
+{% endblock %}

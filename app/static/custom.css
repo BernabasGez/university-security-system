@@ -1,0 +1,27 @@
+body {
+    padding-top: 20px;
+    padding-bottom: 20px;
+}
+
+.main-container {
+    max-width: 960px;
+    margin: auto;
+}
+
+.auth-form-container {
+    max-width: 500px;
+    margin: 2rem auto;
+    padding: 2rem;
+    border-radius: 0.5rem;
+    background-color: rgba(255, 255, 255, 0.05); /* Slight transparent background */
+}
+
+.card {
+    background-color: #2b3035; /* Darker card background to match theme */
+}
+
+.jumbotron {
+    background-color: #2b3035;
+    padding: 2rem;
+    border-radius: 0.5rem;
+}

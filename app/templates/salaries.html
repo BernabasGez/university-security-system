@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block content %}
+    <div class="container">
+        <h2>Confidential Salary Data (Mandatory Access Control)</h2>
+        <div class="alert alert-danger">
+            <strong>Access Restricted:</strong> This page contains confidential information. Access is logged and restricted to users with a <strong>CONFIDENTIAL</strong> security clearance.
+        </div>
+        <table class="table table-bordered table-striped">
+            <thead class="table-dark">
+                <tr>
+                    <th>Employee Name</th>
+                    <th>Annual Salary</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for record in salaries %}
+                <tr>
+                    <td>{{ record.employee_name }}</td>
+                    <td>${{ "%.2f"|format(record.salary) }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+{% endblock %}

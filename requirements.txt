@@ -1,0 +1,10 @@
+Flask==2.2.2
+Flask-SQLAlchemy==3.0.3
+Werkzeug==2.3.8
+Flask-Login==0.6.2
+Flask-Bcrypt==1.0.1
+pyotp==2.8.0
+qrcode==7.3.1
+Pillow
+itsdangerous==2.1.2
+Flask-Migrate==4.0.4
